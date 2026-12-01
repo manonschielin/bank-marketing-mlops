@@ -71,7 +71,7 @@ def build_pipeline(model: str = "logreg", scaler: str = "standard",
         classifier = RandomForestClassifier(n_estimators=200, min_samples_leaf=5, random_state=42, n_jobs=-1, **params)
 
     elif model == "knn":
-        KNeighborsClassifier(n_neighbors=50, **params)
+        classifier = KNeighborsClassifier(n_neighbors=50, **params)
 
     else:
         raise ValueError(f"Modèle inconnu : {model}") # autre nom → erreur claire
