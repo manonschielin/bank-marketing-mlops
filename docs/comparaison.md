@@ -45,3 +45,20 @@ Question 2 : En utilisant describe() sur pdays on put voir que Q1 et Q3 valent -
 Question 3 : L'idéal serait d'essayer en augmentant l'hyperparamètre que l'on essaye avec KNN pour voir si plus que 100 donne de meilleurs résultats
 
 Question 4 : Afin de garder une évaluation indépendant du modèle. Si on utilise les valeurs de tests, on risque d'optimiser les hyperparamètres selon les valeurs de tests.
+
+## Suivi avec MLflow et choix du modèle
+
+Chaque modèle a été entraîné avec `train.py` (normalisation `standard`) et enregistré dans MLflow : paramètres, métriques, empreinte des données et modèle. On a ensuite trié les runs par `cout_val` dans l'interface.
+
+![Runs MLflow triés par cout_val](images/mlflow_runs.png)
+
+| Modèle | cout_val | Seuil | PR AUC (CV) |
+|---|---:|---:|---:|
+| hgb | **28 800 €** | 0.10 | **0.430** |
+| rf | 29 655 € | 0.15 | 0.417 |
+| logreg | 32 165 € | 0.10 | 0.390 |
+| knn | 32 290 € | 0.10 | 0.337 |
+
+Question 1 : On choisit le modèle hgb (gradient boosting, `learning_rate=0.05`, `max_depth=None`) avec un seuil de 0.1. C'est celui qui coûte le moins cher sur la validation : 28 800 €, soit environ 850 € de moins que la forêt aléatoire et plus de 3 000 € de moins que logreg et knn. Comme c'est aussi lui qui a la meilleure PR AUC, les deux critères sont d'accord. On s'appuie surtout sur le coût parce que c'est ce qui intéresse la banque : un appel coûte 5 € et un client qui aurait souscrit mais qu'on n'a pas appelé en coûte 50.
+
+Question 2 : La validation sert à choisir (le modèle et le seuil), le test sert seulement à annoncer le résultat final. Si on choisissait le modèle avec `cout_test`, on l'adapterait aux données de test et le coût annoncé serait trop optimiste : on n'aurait plus de données jamais vues pour savoir ce que le modèle vaut vraiment une fois en production.
