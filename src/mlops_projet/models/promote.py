@@ -5,6 +5,7 @@ from mlflow import MlflowClient
 
 from mlops_projet.models.train import MODEL_NAME
 
+
 def main() -> None:
     mlflow.set_tracking_uri("sqlite:///mlflow.db")
     client = MlflowClient() # l'objet qui parle au registre (cours, slide 4)
@@ -21,6 +22,6 @@ def main() -> None:
         client.set_registered_model_alias(MODEL_NAME, alias, version) # pose l'alias sur la version
         print(f"@{alias} : version {version}, {run['params.model']} "
             f"({run['metrics.cout_val']:.0f} €)")
-        
+
 if __name__ == "__main__":
     main()
