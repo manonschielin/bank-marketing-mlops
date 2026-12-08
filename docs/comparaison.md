@@ -62,3 +62,9 @@ Chaque modèle a été entraîné avec `train.py` (normalisation `standard`) et 
 Question 1 : On choisit le modèle hgb (gradient boosting, `learning_rate=0.05`, `max_depth=None`) avec un seuil de 0.1. C'est celui qui coûte le moins cher sur la validation : 28 800 €, soit environ 850 € de moins que la forêt aléatoire et plus de 3 000 € de moins que logreg et knn. Comme c'est aussi lui qui a la meilleure PR AUC, les deux critères sont d'accord. On s'appuie surtout sur le coût parce que c'est ce qui intéresse la banque : un appel coûte 5 € et un client qui aurait souscrit mais qu'on n'a pas appelé en coûte 50.
 
 Question 2 : La validation sert à choisir (le modèle et le seuil), le test sert seulement à annoncer le résultat final. Si on choisissait le modèle avec `cout_test`, on l'adapterait aux données de test et le coût annoncé serait trop optimiste : on n'aurait plus de données jamais vues pour savoir ce que le modèle vaut vraiment une fois en production.
+
+## Utiliser le champion
+
+Question 1 : L'API charge @champion afin d'utiliser le modèle actuellement désigné comme le meilleur. Si un nouveau modèle plus performant est enregistré, il suffit de déplacer l'alias champion vers sa version, sans avoir à modifier le code de l'API.
+
+Question 2 : Le challenger doit être d'un autre type afin de disposer d'une alternative performante qui repose sur une méthode d'apprentissage différente. C'st pour éviter que deux modeles presentent les memes faiblesses.
